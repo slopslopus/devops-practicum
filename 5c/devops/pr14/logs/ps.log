@@ -1,0 +1,6 @@
+NAME                                    IMAGE                                      COMMAND                  SERVICE         CREATED          STATUS                    PORTS
+devops-monitoring-mac-cadvisor-1        ghcr.io/google/cadvisor:v0.60.4            "/usr/bin/entrypoint…"   cadvisor        21 seconds ago   Up 20 seconds (healthy)   8080/tcp
+devops-monitoring-mac-grafana-1         grafana/grafana:13.2.4-ubuntu              "/run.sh"                grafana         21 seconds ago   Up 20 seconds             127.0.0.1:3000->3000/tcp
+devops-monitoring-mac-node-exporter-1   quay.io/prometheus/node-exporter:v1.10.2   "/bin/node_exporter …"   node-exporter   21 seconds ago   Up 20 seconds             9100/tcp
+devops-monitoring-mac-prometheus-1      prom/prometheus:v3.13.5                    "/bin/prometheus --c…"   prometheus      21 seconds ago   Up 20 seconds             127.0.0.1:9090->9090/tcp
+monitoring-demo-mac                     python:3.12-slim                           "python -c 'import t…"   demo            21 seconds ago   Up 20 seconds             

@@ -1,0 +1,8 @@
+$ docker compose -f monitoring/compose.yml config -q
+CONFIG_OK
+$ docker compose -f local/compose.yml config -q
+CONFIG_OK
+$ docker run --rm -v $PWD/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro --entrypoint /bin/promtool prom/prometheus:v3.13.5 check config /etc/prometheus/prometheus.yml
+Checking /etc/prometheus/prometheus.yml
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+

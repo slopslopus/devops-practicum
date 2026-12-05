@@ -1,0 +1,6 @@
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/demo-web   2/2     2            2           10m
+
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/demo-web-79475f7588-b2fnh   1/1     Running   0          2m51s
+pod/demo-web-79475f7588-b4cs6   1/1     Running   0          69s

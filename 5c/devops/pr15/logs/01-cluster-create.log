@@ -1,0 +1,22 @@
+[36mINFO[0m[0000] Prep: Network                                
+[36mINFO[0m[0000] Created network 'k3d-devops15'               
+[36mINFO[0m[0000] Created image volume k3d-devops15-images     
+[36mINFO[0m[0000] Starting new tools node...                   
+[36mINFO[0m[0000] Pulling image 'ghcr.io/k3d-io/k3d-tools:5.9.0' 
+[36mINFO[0m[0001] Creating node 'k3d-devops15-server-0'        
+[36mINFO[0m[0005] Pulling image 'rancher/k3s:v1.35.9-k3s1'     
+[36mINFO[0m[0009] Starting node 'k3d-devops15-tools'           
+[36mINFO[0m[0019] Creating LoadBalancer 'k3d-devops15-serverlb' 
+[36mINFO[0m[0020] Pulling image 'ghcr.io/k3d-io/k3d-proxy:5.9.0' 
+[36mINFO[0m[0025] Using the k3d-tools node to gather environment information 
+[36mINFO[0m[0025] HostIP: using network gateway 192.168.155.1 address 
+[36mINFO[0m[0025] Starting cluster 'devops15'                  
+[36mINFO[0m[0025] Starting servers...                          
+[36mINFO[0m[0025] Starting node 'k3d-devops15-server-0'        
+[36mINFO[0m[0028] All agents already running.                  
+[36mINFO[0m[0028] Starting helpers...                          
+[36mINFO[0m[0028] Starting node 'k3d-devops15-serverlb'        
+[36mINFO[0m[0034] Injecting records for hostAliases (incl. host.k3d.internal) and for 2 network members into CoreDNS configmap... 
+[36mINFO[0m[0036] Cluster 'devops15' created successfully!     
+[36mINFO[0m[0037] You can now use it like this:                
+kubectl cluster-info

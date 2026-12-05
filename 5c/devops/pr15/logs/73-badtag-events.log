@@ -1,0 +1,6 @@
+    Image:         nginx:devops-nonexistent-15
+      Reason:       ErrImagePull
+12s         Warning   Failed              pod/demo-web-6bc5bd6d78-xdzzb    Failed to pull image "nginx:devops-nonexistent-15": rpc error: code = NotFound desc = failed to pull and unpack image "docker.io/library/nginx:devops-nonexistent-15": failed to resolve reference "docker.io/library/nginx:devops-nonexistent-15": docker.io/library/nginx:devops-nonexistent-15: not found
+12s         Warning   Failed              pod/demo-web-6bc5bd6d78-xdzzb    Error: ErrImagePull
+12s         Normal    BackOff             pod/demo-web-6bc5bd6d78-xdzzb    Back-off pulling image "nginx:devops-nonexistent-15"
+12s         Warning   Failed              pod/demo-web-6bc5bd6d78-xdzzb    Error: ImagePullBackOff

@@ -1,0 +1,3 @@
+$ terraform version
+Terraform v1.13.5
+on darwin_arm64

@@ -1,0 +1,1 @@
+{"dismiss_stale":false,"url":"https://api.github.com/repos/slopslopus/devops-terraform-lab/branches/main/protection"}

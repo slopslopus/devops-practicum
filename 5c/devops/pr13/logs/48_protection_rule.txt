@@ -1,0 +1,1 @@
+{"count":1,"dismiss_stale":true,"enforce_admins":{"enabled":true,"url":"https://api.github.com/repos/slopslopus/devops-terraform-lab/branches/main/protection/enforce_admins"}}

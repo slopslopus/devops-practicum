@@ -1,0 +1,15 @@
+diff --git a/k8s/deployment.yml b/k8s/deployment.yml
+index 5b31da1..874ec78 100644
+--- a/k8s/deployment.yml
++++ b/k8s/deployment.yml
+@@ -25,7 +25,7 @@ spec:
+               exec nginx -g 'daemon off;'
+           env:
+             - name: APP_VERSION
+-              value: "1.0.0"
++              value: "1.1.0"
+           ports:
+             - containerPort: 80
+           readinessProbe:
+[main a850386] feat: update demo version to 1.1.0
+ 1 file changed, 1 insertion(+), 1 deletion(-)

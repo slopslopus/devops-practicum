@@ -1,0 +1,16 @@
+Forwarding from 127.0.0.1:13000 -> 3000
+Handling connection for 13000
+Handling connection for 13000
+Handling connection for 13000
+Handling connection for 13000
+Handling connection for 13000
+Handling connection for 13000
+Handling connection for 13000
+Handling connection for 13000
+Forwarding from 127.0.0.1:13000 -> 3000
+Handling connection for 13000
+Handling connection for 13000
+Handling connection for 13000
+E1206 01:15:45.133419   40542 portforward.go:424] "Unhandled Error" err="an error occurred forwarding 13000 -> 3000: error forwarding port 3000 to pod e054c21b6eb87c866d3a306dfa59e9bc2570b53c157dc640ccf49372b1520b58, uid : failed to execute portforward in network namespace \"/var/run/netns/cni-8cb00cd3-53a1-a9de-6512-b8c01d8d0fcf\": failed to connect to localhost:3000 inside namespace \"e054c21b6eb87c866d3a306dfa59e9bc2570b53c157dc640ccf49372b1520b58\", IPv4: dial tcp4 127.0.0.1:3000: connect: connection refused IPv6 dial tcp6 [::1]:3000: connect: connection refused "
+E1206 01:15:45.133421   40542 portforward.go:424] "Unhandled Error" err="an error occurred forwarding 13000 -> 3000: error forwarding port 3000 to pod e054c21b6eb87c866d3a306dfa59e9bc2570b53c157dc640ccf49372b1520b58, uid : failed to execute portforward in network namespace \"/var/run/netns/cni-8cb00cd3-53a1-a9de-6512-b8c01d8d0fcf\": failed to connect to localhost:3000 inside namespace \"e054c21b6eb87c866d3a306dfa59e9bc2570b53c157dc640ccf49372b1520b58\", IPv4: dial tcp4 127.0.0.1:3000: connect: connection refused IPv6 dial tcp6 [::1]:3000: connect: connection refused "
+error: lost connection to pod

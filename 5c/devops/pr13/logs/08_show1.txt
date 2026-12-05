@@ -1,0 +1,48 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+
+Terraform will perform the following actions:
+
+[1m  # github_repository.lab[0m will be created
+[0m  [32m+[0m[0m resource "github_repository" "lab" {
+      [32m+[0m[0m allow_auto_merge            = false
+      [32m+[0m[0m allow_merge_commit          = true
+      [32m+[0m[0m allow_rebase_merge          = true
+      [32m+[0m[0m allow_squash_merge          = true
+      [32m+[0m[0m archived                    = false
+      [32m+[0m[0m auto_init                   = true
+      [32m+[0m[0m default_branch              = (known after apply)
+      [32m+[0m[0m delete_branch_on_merge      = false
+      [32m+[0m[0m description                 = "Managed by Terraform"
+      [32m+[0m[0m etag                        = (known after apply)
+      [32m+[0m[0m full_name                   = (known after apply)
+      [32m+[0m[0m git_clone_url               = (known after apply)
+      [32m+[0m[0m has_issues                  = true
+      [32m+[0m[0m html_url                    = (known after apply)
+      [32m+[0m[0m http_clone_url              = (known after apply)
+      [32m+[0m[0m id                          = (known after apply)
+      [32m+[0m[0m merge_commit_message        = "PR_TITLE"
+      [32m+[0m[0m merge_commit_title          = "MERGE_MESSAGE"
+      [32m+[0m[0m name                        = "devops-terraform-lab"
+      [32m+[0m[0m node_id                     = (known after apply)
+      [32m+[0m[0m primary_language            = (known after apply)
+      [32m+[0m[0m private                     = (known after apply)
+      [32m+[0m[0m repo_id                     = (known after apply)
+      [32m+[0m[0m squash_merge_commit_message = "COMMIT_MESSAGES"
+      [32m+[0m[0m squash_merge_commit_title   = "COMMIT_OR_PR_TITLE"
+      [32m+[0m[0m ssh_clone_url               = (known after apply)
+      [32m+[0m[0m svn_url                     = (known after apply)
+      [32m+[0m[0m topics                      = (known after apply)
+      [32m+[0m[0m visibility                  = "public"
+      [32m+[0m[0m vulnerability_alerts        = (known after apply)
+      [32m+[0m[0m web_commit_signoff_required = false
+
+      [32m+[0m[0m security_and_analysis (known after apply)
+    }
+
+[1mPlan:[0m 1 to add, 0 to change, 0 to destroy.
+[0m
+Changes to Outputs:
+  [32m+[0m[0m repository_url = (known after apply)

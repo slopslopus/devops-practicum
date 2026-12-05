@@ -1,0 +1,8 @@
+NAME                                  DESIRED   CURRENT   READY   AGE
+replicaset.apps/demo-web-565464748f   0         0         0       6m26s
+replicaset.apps/demo-web-79475f7588   2         2         2       76s
+replicaset.apps/demo-web-988f956ff    0         0         0       9m6s
+
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/demo-web-79475f7588-b2fnh   1/1     Running   0          74s
+pod/demo-web-79475f7588-t2vfm   1/1     Running   0          76s

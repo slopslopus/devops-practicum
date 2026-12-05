@@ -1,0 +1,11 @@
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+demo-web   2/2     2            2           9m32s
+demo-web   2/1     2            2           9m34s
+demo-web   2/1     2            2           9m34s
+demo-web   1/1     1            1           9m34s
+demo-web   1/2     1            1           9m34s
+demo-web   1/2     1            1           9m34s
+demo-web   1/2     1            1           9m34s
+demo-web   1/2     2            1           9m34s
+demo-web   1/2     2            1           9m34s
+demo-web   2/2     2            2           9m38s

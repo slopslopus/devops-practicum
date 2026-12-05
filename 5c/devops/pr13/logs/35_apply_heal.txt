@@ -1,0 +1,9 @@
+[0m[1mgithub_branch_protection.main: Modifying... [id=BPR_kwDOWIWgfs4FNjjh][0m[0m
+[0m[1mgithub_branch_protection.main: Modifications complete after 3s [id=BPR_kwDOWIWgfs4FNjjh][0m
+[0m[1m[32m
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+[0m[0m[1m[32m
+Outputs:
+
+[0mrepository_url = "https://github.com/slopslopus/devops-terraform-lab"
+EXIT=0

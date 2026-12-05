@@ -1,0 +1,40 @@
+[0m[1mgithub_repository.lab: Refreshing state... [id=devops-terraform-lab][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+
+Terraform will perform the following actions:
+
+[1m  # github_branch_protection.main[0m will be created
+[0m  [32m+[0m[0m resource "github_branch_protection" "main" {
+      [32m+[0m[0m allows_deletions                = false
+      [32m+[0m[0m allows_force_pushes             = false
+      [32m+[0m[0m enforce_admins                  = true
+      [32m+[0m[0m id                              = (known after apply)
+      [32m+[0m[0m lock_branch                     = false
+      [32m+[0m[0m pattern                         = "main"
+      [32m+[0m[0m repository_id                   = "R_kgDOWIWgfg"
+      [32m+[0m[0m require_conversation_resolution = false
+      [32m+[0m[0m require_signed_commits          = false
+      [32m+[0m[0m required_linear_history         = false
+
+      [32m+[0m[0m required_pull_request_reviews {
+          [32m+[0m[0m dismiss_stale_reviews           = true
+          [32m+[0m[0m require_last_push_approval      = false
+          [32m+[0m[0m required_approving_review_count = 1
+        }
+    }
+
+[1m  # github_repository_collaborator.reviewer[0m will be created
+[0m  [32m+[0m[0m resource "github_repository_collaborator" "reviewer" {
+      [32m+[0m[0m id                          = (known after apply)
+      [32m+[0m[0m invitation_id               = (known after apply)
+      [32m+[0m[0m permission                  = "push"
+      [32m+[0m[0m permission_diff_suppression = false
+      [32m+[0m[0m repository                  = "devops-terraform-lab"
+      [32m+[0m[0m username                    = "daniildddd"
+    }
+
+[1mPlan:[0m 2 to add, 0 to change, 0 to destroy.
+[0m

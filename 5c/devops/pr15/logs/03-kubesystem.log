@@ -1,0 +1,4 @@
+NAME                                     READY   STATUS    RESTARTS   AGE
+coredns-b644fd95b-hph6h                  1/1     Running   0          28s
+local-path-provisioner-d9d8769b6-5fjg6   1/1     Running   0          28s
+metrics-server-7f4b6d9bd7-qtxfj          1/1     Running   0          28s

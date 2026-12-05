@@ -1,0 +1,14 @@
+{
+  "model": "opencode-go/muse-spark-1.3-contributor",
+  "date": "2026-12-05",
+  "passes": [
+    "deslop: ручная правка прозы",
+    "slop_check: 0 хитов",
+    "факты сверены с logs/"
+  ],
+  "human_checked": [
+    "все числа, SHA, версии, выводы команд"
+  ],
+  "disclosure": "",
+  "docx": "docs/report.docx"
+}

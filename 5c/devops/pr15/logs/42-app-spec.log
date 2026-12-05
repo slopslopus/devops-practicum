@@ -1,0 +1,1 @@
+repo=https://github.com/slopslopus/devops-gitops.git branch=main path=k8s ns=devops-demo auto={"prune":false,"selfHeal":true} prune=false selfHeal=true

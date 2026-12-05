@@ -1,0 +1,2 @@
+$ curl ... /user (token via header, redacted)
+login: slopslopus | id: 350935001 | type: User

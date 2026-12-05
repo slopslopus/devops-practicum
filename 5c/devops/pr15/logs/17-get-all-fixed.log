@@ -1,0 +1,13 @@
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                 SELECTOR
+deployment.apps/demo-web   2/2     2            2           2m46s   web          nginx:1.31.10-alpine   app=demo-web
+
+NAME                                  DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                 SELECTOR
+replicaset.apps/demo-web-565464748f   2         2         2       6s      web          nginx:1.31.10-alpine   app=demo-web,pod-template-hash=565464748f
+replicaset.apps/demo-web-988f956ff    0         0         0       2m46s   web          nginx:1.31.10-alpine   app=demo-web,pod-template-hash=988f956ff
+
+NAME                            READY   STATUS    RESTARTS   AGE   IP           NODE                    NOMINATED NODE   READINESS GATES
+pod/demo-web-565464748f-fzw5f   1/1     Running   0          5s    10.42.0.16   k3d-devops15-server-0   <none>           <none>
+pod/demo-web-565464748f-xccvm   1/1     Running   0          6s    10.42.0.15   k3d-devops15-server-0   <none>           <none>
+
+NAME               TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)   AGE     SELECTOR
+service/demo-web   ClusterIP   10.43.60.68   <none>        80/TCP    2m46s   app=demo-web

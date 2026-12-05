@@ -1,0 +1,14 @@
+[31m╷[0m[0m
+[31m│[0m [0m[1m[31mError: [0m[0m[1mInternalValidate[0m
+[31m│[0m [0m
+[31m│[0m [0m[0m  with provider["registry.terraform.io/integrations/github"],
+[31m│[0m [0m  on providers.tf line 12, in provider "github":
+[31m│[0m [0m  12: provider "github" [4m{[0m[0m
+[31m│[0m [0m
+[31m│[0m [0mInternal validation of the provider failed! This is always a bug
+[31m│[0m [0mwith the provider itself, and not a user issue. Please report
+[31m│[0m [0mthis bug:
+[31m│[0m [0m
+[31m│[0m [0mresource github_actions_secret: No Update defined, must set ForceNew on:
+[31m│[0m [0m[]string{"destroy_on_drift"}
+[31m╵[0m[0m

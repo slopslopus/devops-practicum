@@ -1,0 +1,11 @@
+== targets
+kubelet up 
+== up{job=kubelet}
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"up","instance":"kubernetes.default.svc:443","job":"kubelet"},"value":[1796509350.860,"1"]}]}}
+== versions
+Terraform v1.13.5
+Client Version: v1.33.9
+NAME                    STATUS   ROLES           AGE   VERSION
+k3d-devops15-server-0   Ready    control-plane   25m   v1.35.9+k3s1
+== argocd
+quay.io/argoproj/argocd:v3.6.1

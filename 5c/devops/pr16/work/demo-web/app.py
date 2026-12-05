@@ -1,0 +1,22 @@
+"""Учебный HTTP-сервис demo-web: отдаёт версию сборки из APP_VERSION."""
+import os
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+VERSION = os.environ.get("APP_VERSION", "1.0.0")
+
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        body = f"version={VERSION}\n".encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+
+if __name__ == "__main__":
+    HTTPServer(("0.0.0.0", 8080), Handler).serve_forever()

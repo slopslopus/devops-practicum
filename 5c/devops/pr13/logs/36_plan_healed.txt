@@ -1,0 +1,10 @@
+[0m[1mgithub_repository.lab: Refreshing state... [id=devops-terraform-lab][0m
+[0m[1mgithub_repository_collaborator.reviewer: Refreshing state... [id=devops-terraform-lab:daniildddd][0m
+[0m[1mgithub_repository_webhook.events: Refreshing state... [id=721182082][0m
+[0m[1mgithub_branch_protection.main: Refreshing state... [id=BPR_kwDOWIWgfs4FNjjh][0m
+
+[0m[1m[32mNo changes.[0m[1m Your infrastructure matches the configuration.[0m
+
+[0mTerraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+EXIT=0

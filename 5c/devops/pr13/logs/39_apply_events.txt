@@ -1,0 +1,8 @@
+[0m[1mgithub_repository_webhook.events: Modifying... [id=721182082][0m[0m
+[0m[1mgithub_repository_webhook.events: Modifications complete after 2s [id=721182082][0m
+[0m[1m[32m
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+[0m[0m[1m[32m
+Outputs:
+
+[0mrepository_url = "https://github.com/slopslopus/devops-terraform-lab"

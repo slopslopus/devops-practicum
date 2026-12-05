@@ -1,0 +1,11 @@
+=== restart recovery ===
+NAME                    STATUS   ROLES           AGE   VERSION
+k3d-devops15-server-0   Ready    control-plane   31m   v1.35.9+k3s1
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/demo-web   2/2     2            2           29m
+
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/demo-web-79475f7588-4xlhb   1/1     Running   0          5m16s
+pod/demo-web-79475f7588-x75br   1/1     Running   0          5m16s
+SYNC     HEALTH    REVISION
+Synced   Healthy   40063225b2c7fc3f99768ce3dda23cd428567ce0

@@ -1,0 +1,1 @@
+{"auto_init":null,"default_branch":"main","has_issues":true,"name":"devops-terraform-lab","visibility":"public"}

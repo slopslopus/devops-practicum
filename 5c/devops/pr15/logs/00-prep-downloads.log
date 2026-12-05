@@ -1,0 +1,5 @@
+Status: Downloaded newer image for nginx:1.31.10-alpine
+docker.io/library/nginx:1.31.10-alpine
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 2065k  100 2065k    0     0  3299k      0 --:--:-- --:--:-- --:--:-- 3294k
+-rw-r--r-- 1 d.d.lyapunov wheel 2115275 Dec  6 00:56 /tmp/devops15-argocd.yaml

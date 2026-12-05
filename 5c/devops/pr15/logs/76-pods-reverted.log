@@ -1,0 +1,4 @@
+NAME                        READY   STATUS             RESTARTS   AGE
+demo-web-6bc5bd6d78-xdzzb   0/1     ImagePullBackOff   0          4m21s
+demo-web-79475f7588-b2fnh   1/1     Running            0          10m
+demo-web-79475f7588-b4cs6   1/1     Running            0          8m47s

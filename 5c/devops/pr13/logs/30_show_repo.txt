@@ -1,0 +1,53 @@
+# github_repository.lab:
+resource "github_repository" "lab" {
+    allow_auto_merge            = false
+    allow_merge_commit          = true
+    allow_rebase_merge          = true
+    allow_squash_merge          = true
+    allow_update_branch         = false
+    archived                    = false
+    auto_init                   = true
+    default_branch              = "main"
+    delete_branch_on_merge      = false
+    description                 = "Managed by Terraform"
+    etag                        = "W/\"2760195f80d0dfec3a5c858c5bb27085237bb3a585d3224be1b123437510f0eb\""
+    fork                        = false
+    full_name                   = "slopslopus/devops-terraform-lab"
+    git_clone_url               = "git://github.com/slopslopus/devops-terraform-lab.git"
+    has_discussions             = false
+    has_downloads               = false
+    has_issues                  = true
+    has_projects                = false
+    has_wiki                    = false
+    homepage_url                = [90mnull[0m[0m
+    html_url                    = "https://github.com/slopslopus/devops-terraform-lab"
+    http_clone_url              = "https://github.com/slopslopus/devops-terraform-lab.git"
+    id                          = "devops-terraform-lab"
+    is_template                 = false
+    merge_commit_message        = "PR_TITLE"
+    merge_commit_title          = "MERGE_MESSAGE"
+    name                        = "devops-terraform-lab"
+    node_id                     = "R_kgDOWIWgfg"
+    primary_language            = [90mnull[0m[0m
+    private                     = false
+    repo_id                     = 1485152382
+    source_owner                = [90mnull[0m[0m
+    source_repo                 = [90mnull[0m[0m
+    squash_merge_commit_message = "COMMIT_MESSAGES"
+    squash_merge_commit_title   = "COMMIT_OR_PR_TITLE"
+    ssh_clone_url               = "git@github.com:slopslopus/devops-terraform-lab.git"
+    svn_url                     = "https://github.com/slopslopus/devops-terraform-lab"
+    topics                      = []
+    visibility                  = "public"
+    vulnerability_alerts        = false
+    web_commit_signoff_required = false
+
+    security_and_analysis {
+        secret_scanning {
+            status = "enabled"
+        }
+        secret_scanning_push_protection {
+            status = "enabled"
+        }
+    }
+}

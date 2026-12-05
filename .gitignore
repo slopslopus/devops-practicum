@@ -1,0 +1,9 @@
+*.tfstate
+*.tfstate.backup
+terraform.tfvars
+.terraform/
+bin/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store

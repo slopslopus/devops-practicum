@@ -1,0 +1,3 @@
+cadvisor up ok
+node down Get "http://node-exporter:9100/metrics": dial tcp: lookup node-exporter on 127.0.0.11:53: no such host
+prometheus up ok

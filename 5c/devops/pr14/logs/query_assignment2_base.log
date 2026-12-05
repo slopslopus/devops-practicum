@@ -1,0 +1,24 @@
+==================== VM_CPU
+  ?: 11.717777777777794
+==================== VM_RAM
+  node: 23.311999265980543
+==================== CONT_CPU
+  monitoring-demo-mac: 0
+  devops-monitoring-mac-grafana-1: 1.8126183115338903
+  devops-monitoring-mac-prometheus-1: 0.6772251650444897
+  devops-monitoring-mac-cadvisor-1: 2.7612956667206747
+  backend-backend-1: 0.53746492650655
+  devops-monitoring-mac-node-exporter-1: 0.21877265341832278
+  backend-postgres-1: 0.8668330800955069
+  k3d-devops15-serverlb: 0.011184286273516477
+  k3d-devops15-server-0: 7.544124840764327
+==================== CONT_RAM_MiB
+  monitoring-demo-mac: 4.08203125
+  devops-monitoring-mac-grafana-1: 258.98046875
+  devops-monitoring-mac-prometheus-1: 81.78125
+  devops-monitoring-mac-cadvisor-1: 39.5
+  backend-backend-1: 445.44921875
+  devops-monitoring-mac-node-exporter-1: 9.53125
+  backend-postgres-1: 34.48828125
+  k3d-devops15-serverlb: 10.6875
+  k3d-devops15-server-0: 493.89453125

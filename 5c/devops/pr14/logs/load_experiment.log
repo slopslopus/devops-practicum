@@ -1,0 +1,22 @@
+=============== BEFORE (idle 1+ min) 01:01:15
+ VM_CPU: {'?': '16.052181256528208'}
+ VM_RAM: {'node': '32.91925981165373'}
+ DEMO_CPU: 0
+ DEMO_RAM_MiB: 4.08203125
+load started
+monitoring-demo-mac CPU=59.29% MEM=71.98MiB / 128MiB
+=============== DURING (~75s into load) 01:02:31
+ VM_CPU: {'?': '26.448888888888877'}
+ VM_RAM: {'node': '35.551236900876134'}
+ DEMO_CPU: 39.988283772377
+ DEMO_RAM_MiB: 72.28515625
+=============== AFTER (~25s after load end) 01:03:41
+ VM_CPU: {'?': '21.67111111111111'}
+ VM_RAM: {'node': '39.396005450484914'}
+ DEMO_CPU: 32.79276544853798
+ DEMO_RAM_MiB: 4.95703125
+=============== AFTER+2min (recovered) 01:05:11
+ VM_CPU: {'?': '16.004088798026693'}
+ VM_RAM: {'node': '38.503029782449126'}
+ DEMO_CPU: 0
+ DEMO_RAM_MiB: 4.08203125

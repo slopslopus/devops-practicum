@@ -1,0 +1,9 @@
+Client Version: v1.35.0
+Kustomize Version: v5.7.1
+Server Version: v1.35.9+k3s1
+NAME                    STATUS   ROLES           AGE   VERSION
+k3d-devops15-server-0   Ready    control-plane   11s   v1.35.9+k3s1
+NAME                                     READY   STATUS              RESTARTS   AGE
+coredns-b644fd95b-hph6h                  0/1     ContainerCreating   0          5s
+local-path-provisioner-d9d8769b6-5fjg6   0/1     ContainerCreating   0          5s
+metrics-server-7f4b6d9bd7-qtxfj          0/1     ContainerCreating   0          5s

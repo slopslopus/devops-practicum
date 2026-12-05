@@ -1,0 +1,5 @@
+Forwarding from 127.0.0.1:18080 -> 80
+Handling connection for 18080
+Handling connection for 18080
+E1206 01:08:03.045134   32146 portforward.go:424] "Unhandled Error" err="an error occurred forwarding 18080 -> 80: error forwarding port 80 to pod 13b06e0466b1af3cb4640acbd072a82c5201f659c0db8c2be13d8f519091b3fc, uid : failed to find sandbox \"13b06e0466b1af3cb4640acbd072a82c5201f659c0db8c2be13d8f519091b3fc\" in store: not found"
+error: lost connection to pod
