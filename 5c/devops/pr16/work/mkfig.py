@@ -1,5 +1,6 @@
 """Рендер терминальных логов в PNG 1440x900 через headless Chrome (практика ПР-11)."""
 import html
+import re
 import subprocess
 import sys
 
@@ -11,8 +12,12 @@ CSS = ("body{background:#0d1117;margin:0;padding:28px;}"
        "margin:0;} .g{color:#3fb950;} .d{color:#8b949e;}")
 
 
+def clean(line):
+    line = re.sub(r"\x1b\[[0-9;]*m", "", line)
+    return line.rstrip()
+
 def render(name, title, lines):
-    body = "\n".join(html.escape(ln.rstrip()) for ln in lines)
+    body = "\n".join(html.escape(clean(ln)) for ln in lines if clean(ln))
     page = (f"<html><head><meta charset='utf-8'><style>{CSS}</style></head>"
             f"<body><pre><span class='g'>$ {html.escape(title)}</span>\n{body}</pre></body></html>")
     src = f"/tmp/fig-{name}.html"

@@ -1,0 +1,32 @@
+$ terraform init -input=false
+[0m[1mInitializing the backend...[0m
+[0m[1mInitializing provider plugins...[0m
+- Finding integrations/github versions matching "6.7.2"...
+- Installing integrations/github v6.7.2...
+- Installed integrations/github v6.7.2 (signed by a HashiCorp partner, key ID [0m[1m38027F80D7FD5FB2[0m[0m)
+Partner and community providers are signed by their developers.
+If you'd like to know more about provider signing, you can read about it here:
+https://www.terraform.io/docs/cli/plugins/signing.html
+Terraform has created a lock file [1m.terraform.lock.hcl[0m to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.[0m
+
+[0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+
+$ terraform validate
+[31m╷[0m[0m
+[31m│[0m [0m[1m[31mError: [0m[0m[1mInternalValidate[0m
+[31m│[0m [0m
+[31m│[0m [0m[0m  with provider["registry.terraform.io/integrations/github"],
+[31m│[0m [0m  on providers.tf line 12, in provider "github":
+[31m│[0m [0m  12: provider "github" [4m{[0m[0m
+[31m│[0m [0m
+[31m│[0m [0mInternal validation of the provider failed! This is always a bug
+[31m│[0m [0mwith the provider itself, and not a user issue. Please report
+[31m│[0m [0mthis bug:
+[31m│[0m [0m
+[31m│[0m [0mresource github_actions_secret: No Update defined, must set ForceNew on:
+[31m│[0m [0m[]string{"destroy_on_drift"}
+[31m╵[0m[0m
+validate exit: 1

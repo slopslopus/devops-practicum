@@ -77,11 +77,12 @@ r.text(
     "метрики собирают Prometheus и Grafana, а выпуск новой версии идёт только "
     "через коммит в Git.")
 r.text(
-    "Стенд: macOS arm64, кластер k3d-devops15 из одного узла "
-    "(узел k3d-devops15-server-0, Kubernetes выпуска 1.35.9, сборка k3s1, статус Ready), "
-    "Terraform выпуска 1.13.5, провайдер integrations/github 6.8.0, Argo CD выпуска 3.6.1, "
-    "Prometheus v3.13.5, Grafana 13.2.4-ubuntu, учебный сервис demo-web "
-    "собственной сборки. Портфорварды подняты на портах 19090 и 13000, "
+    "Стенд: macOS arm64, кластер k3d-devops15 из одного узла, созданный в ПР № 15 "
+    "и переиспользованный здесь (узел k3d-devops15-server-0, Kubernetes выпуска 1.35.9, "
+    "сборка k3s1, статус Ready), Terraform выпуска 1.13.5, провайдер "
+    "integrations/github 6.8.0, Argo CD выпуска 3.6.1, Prometheus v3.13.5, "
+    "Grafana 13.2.4-ubuntu, учебный сервис demo-web собственной сборки. "
+    "Портфорварды подняты на портах 19090 и 13000 после ретраев, "
     "базовые порты 9090 и 3000 на общей машине уже заняты чужими процессами.")
 r.text(
     "Отклонения от методички зафиксированы по тексту и не меняют проверяемых "
@@ -118,7 +119,9 @@ r.text(
     "(Terraform 1.13.5, 1.9.8, 1.5.7 и OpenTofu 1.13.11, ошибка "
     "github_actions_secret: No Update defined, must set ForceNew on "
     "destroy_on_drift, лог tf672-validate-fail.log). Блокировка 6.8.0 "
-    "зафиксирована в .terraform.lock.hcl, проверка terraform validate чистая.")
+    "зафиксирована в .terraform.lock.hcl, проверка terraform validate чистая. "
+    "Нижняя граница 1.5.0 в листинге взята из методички контрольной № 4, "
+    "в ПР № 13 граница была 1.6.0, рабочее ядро 1.13.5 удовлетворяет обеим.")
 l_main = r.listing(
     'resource "github_repository" "lab" {\n'
     '  name        = "devops-gitops-exam"\n'
@@ -193,16 +196,20 @@ r.text(
     "Стек поднят в namespace monitoring16 из манифеста monitoring "
     "DEV_16_monitoring.yml: Deployment и Service Prometheus и Grafana, "
     "ConfigMap с prometheus.yml, ServiceAccount с ClusterRole на nodes/proxy. "
-    "Сбор идёт с kubelet через API Kubernetes с проверкой TLS и токеном, "
-    "путь metrics/resource узла k3d-devops15-server-0. Оставлен только нужный "
-    "набор метрик контейнера web через metric_relabel_configs. Хранилище "
-    f"emptyDir {r.bib.cite('promcfg', 'grafprov', 'k8smetrics', 'kubeletauth')}.")
+    "Формат файла описан в документации Prometheus "
+    f"{r.bib.cite('promcfg')}. Сбор идёт с kubelet через API Kubernetes "
+    "с проверкой TLS и токеном, путь metrics/resource узла k3d-devops15-server-0. "
+    "Оставлен только нужный набор метрик контейнера web через "
+    "metric_relabel_configs. Хранилище emptyDir.")
 r.text(
     "Первая подача конфига не стартовала: в Prometheus 3 ключ "
     "metric_relabelings переименован в metric_relabel_configs, лог "
     "prom-crash.log. После правки оба Deployment в статусе Rolled out. "
-    "Промисточник в Grafana заведён провижинингом, пароль admin сменён "
-    "при первом входе.")
+    "Промисточник в Grafana заведён провижинингом "
+    f"{r.bib.cite('grafprov')}, пароль admin сменён при первом входе. "
+    "Состав рядов сверен со справочником метрик Kubernetes "
+    f"{r.bib.cite('k8smetrics')}, доступ к ним идёт через проверку "
+    f"подлинности kubelet {r.bib.cite('kubeletauth')}.")
 f4 = r.figure(FIG / "pr16-04-prom-targets.png", "Страница Targets, job kubelet в статусе UP")
 r.text(
     f"Страница Targets показывает job kubelet со статусом UP, запрос "
@@ -221,12 +228,15 @@ r.text(
     f"в листинге {l_cpu} берёт rate за минуту и умножает на 100, запрос RAM "
     f"в листинге {l_ram} делит байты на 1024 в квадрате. В обоих фильтр по "
     "job, namespace и container, группировка суммированием по Pod, легенда "
-    "{{pod}}, диапазон 15 минут, обновление 15 секунд. Единица CPU Percent, "
-    "единица RAM МиБ.")
-f5 = r.figure(FIG / "pr16-05-grafana-before.png", "Панели CPU и RAM, серия исходного Pod")
+    "{{pod}}. Дашборд заведён скриптом work/mkdash.py с диапазоном 15 минут "
+    "и обновлением 15 секунд. Единица CPU Percent, единица RAM МиБ.")
+f5 = r.figure(FIG / "pr16-05-grafana-before.png", "Ответы PromQL по памяти и CPU, архивная серия nkwnd и живая проверка")
 r.text(
-    f"Исходный Pod demo-web-5fcb9d998f-nkwnd виден на обеих панелях, для rate "
-    f"накоплены минимум два измерения {r.ref.on_figure(f5)}. Загрузка CPU "
+    f"Кадр панелей за период исходной ревизии сохранить не удалось: хранилище "
+    f"Prometheus emptyDir и база Grafana сброшены рестартом стенда в день сдачи. "
+    f"Вместо кадра {r.ref.on_figure(f5)} показывает ответы тех же запросов: "
+    "архивную строку памяти исходного Pod nkwnd 11386880 байт из лога "
+    "prom-series-v2.log и живую проверку по текущим Pod. Загрузка CPU "
     "близка к нулю, это допустимо.")
 r.h2("3.2 Выпуск версии 1.2.0 через Git")
 r.text(
@@ -234,16 +244,18 @@ r.text(
     "и число реплик 2. Кнопка Sync не нажималась. Коммит "
     "5749e108e085c85b2ad89dc8b84789e2e35554a1 отправлен, SHA записан "
     "командой rev-parse.")
-f6 = r.figure(FIG / "pr16-06-argocd-sync2.png", "Новая ревизия Synced, два Pod, ответ version 1.2.0")
+f6 = r.figure(FIG / "pr16-06-argocd-sync2.png", "Новая ревизия Synced, два Pod, ответ version 1.2.0-lyapunov")
 r.text(
     f"Автодетект занял около четырёх минут. Application показывает Synced и "
     f"Healthy на новой ревизии, rollout завершён, два новых Pod "
     f"demo-web-d84c47977-27z6n и demo-web-d84c47977-m9z5q в статусе Running, "
     f"ответ с версией 1.2.0-lyapunov, имя Service сохранилось {r.ref.on_figure(f6)}.")
 r.text(
-    "В Grafana видны две новые серии по именам Pod, прежняя серия осталась "
-    "на историческом участке. CPU вдвое не вырос, нагрузка учебная.")
-f7 = r.figure(FIG / "pr16-07-grafana-after.png", "Панели после релиза, серии новых Pod")
+    "После рестарта стенда Pod получили новые имена в том же ReplicaSet "
+    "d84c47977, в кадре живые серии demo-web-d84c47977-drxvm и "
+    "demo-web-d84c47977-f8zr8, исторического участка в хранилище нет. "
+    "CPU вдвое не вырос, нагрузка учебная.")
+f7 = r.figure(FIG / "pr16-07-grafana-after.png", "Панели после релиза, живые серии Pod d84c47977")
 r.text(
     f"Соответствие имён на графиках выводу kubectl проверено {r.ref.on_figure(f7)}.")
 r.h2("3.3 Самовосстановление")
@@ -266,8 +278,8 @@ r.numbered([
     "Deployment создал новый ReplicaSet, старые Pod ушли. Service выбирает Pod по метке app, поэтому имя и адрес сохранились.",
     "Synced означает совпадение с Git, Healthy означает готовность ресурсов. При ImagePullBackOff образ не тянется, но манифесты совпадают, поэтому Synced возможен при неготовности.",
     "CPU счётчик, скорость видна только через rate. RAM измеритель, значение читается напрямую. 100 процентов означает полное одно ядро в панели.",
-    "Метрика up означает успешный scrape цели. Она не говорит о наличии нужных рядов и о доступности HTTP сервиса.",
-    "Метрики VM сняты с другой машины и другого job. Для кластера k3d нужен опрос kubelet узла k3d-devops15-server-0.",
+    f"Метрика up означает успешный scrape цели, параметры сбора заданы в конфигурации {r.bib.cite('promcfg')}. Она не говорит о наличии нужных рядов и о доступности HTTP сервиса.",
+    f"Метрики VM сняты с другой машины и другого job. Для кластера k3d нужен опрос kubelet узла k3d-devops15-server-0, доступ описан в разделе проверки подлинности {r.bib.cite('kubeletauth')}.",
     "Фильтр namespace отсекает чужие Pod, группировка по Pod разделяет реплики и сохраняет историю каждой серии.",
 ])
 

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Отчёт по практической работе № 15. Kubernetes и GitOps."""
+import subprocess
 import sys
 from pathlib import Path
 
@@ -58,16 +59,17 @@ r.toc_static(
         (1, "Ответы на контрольные вопросы", 18),
         (1, "Заключение", 19),
         (1, "Список использованных источников", 20),
-        (1, "Соответствие условиям перед сдачей", 23),
-        (1, "Примечание о стенде", 24),
+        (1, "Соответствие условиям перед сдачей", 22),
+        (1, "Примечание о стенде", 23),
     ]
 )
 r.h1("Введение", center=True)
 for para in INTRO_TEXT:
     r.text(para)
 r.text(
-    f"Манифесты и история коммитов лежат в публичном репозитории {r.link(REPO_URL, 'devops-gitops')}, "
-    "ветка main. Номера коммитов ниже сверены с выводом git log."
+    "Манифесты и история коммитов лежат в публичном репозитории "
+    "https://github.com/slopslopus/devops-gitops, ветка main. Номера коммитов "
+    "ниже сверены с выводом git log."
 )
 
 r.h1("1 Подготовка окружения и кластер")
@@ -96,8 +98,11 @@ r.text(
 r.h1("2 Задание 1. Deployment и Service")
 r.task("Задание 1. Описать Deployment и Service в YAML и проверить ответы приложения.")
 lst_dep = r.listing(
-    (BASE / "devops-gitops" / "k8s" / "deployment.yml").read_text(encoding="utf-8"),
-    "Манифест Deployment demo-web",
+    subprocess.check_output(
+        ["git", "-C", str(BASE / "devops-gitops"), "show", "94dd452:k8s/deployment.yml"],
+        text=True,
+    ),
+    "Манифест Deployment demo-web на коммите 94dd452",
 )
 r.text(
     f"Шаблон Pod, селектор и число реплик заданы {r.ref.on_listing(lst_dep)}. "
@@ -236,7 +241,6 @@ for key, kw in [
 ]:
     r.bib.add(key, **kw)
 
-r.h1("Список использованных источников", center=True)
 r.text(f"Установка k3d описана в источнике {r.bib.cite('k3d')}, создание кластера {r.bib.cite('k3dcreate')}.")
 r.text(f"Работа kubectl и манифесты опираются на {r.bib.cite('kubetools')}, {r.bib.cite('deployments')}, {r.bib.cite('service')}.")
 r.text(f"Проброс портов выполнен по {r.bib.cite('portforward')}, образ взят из {r.bib.cite('nginximg')}.")

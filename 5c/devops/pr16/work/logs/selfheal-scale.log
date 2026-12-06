@@ -1,5 +1,6 @@
 deployment.apps/demo-web scaled
-replicas:2 ready:2\nNAME                       READY   STATUS    RESTARTS   AGE
+replicas:2 ready:2
+NAME                       READY   STATUS    RESTARTS   AGE
 demo-web-d84c47977-5k5zs   1/1     Running   0          100s
 demo-web-d84c47977-m9z5q   1/1     Running   0          4m24s
 REVISION
