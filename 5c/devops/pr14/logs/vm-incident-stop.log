@@ -1,0 +1,11 @@
+=== INCIDENT BEFORE 2026-12-06T16:56:29Z ===
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"up","instance":"127.0.0.1:9100","job":"node"},"value":[1796576189.680,"1"]},{"metric":{"__name__":"up","instance":"127.0.0.1:18080","job":"cadvisor"},"value":[1796576189.680,"1"]},{"metric":{"__name__":"up","instance":"127.0.0.1:9090","job":"prometheus"},"value":[1796576189.680,"1"]}]}}
+=== STOP node-exporter ===
+ Container devops-monitoring-node-exporter-1 Stopping 
+ Container devops-monitoring-node-exporter-1 Stopped 
+NAME                                IMAGE                                      COMMAND                  SERVICE         CREATED          STATUS                                PORTS
+devops-monitoring-cadvisor-1        ghcr.io/google/cadvisor:v0.60.4            "/usr/bin/entrypoint…"   cadvisor        10 minutes ago   Up 10 minutes (unhealthy)             
+devops-monitoring-grafana-1         grafana/grafana:13.2.4-ubuntu              "/run.sh"                grafana         10 minutes ago   Up 10 minutes                         
+devops-monitoring-node-exporter-1   quay.io/prometheus/node-exporter:v1.10.2   "/bin/node_exporter …"   node-exporter   10 minutes ago   Exited (143) Less than a second ago   
+devops-monitoring-prometheus-1      prom/prometheus:v3.13.5                    "/bin/prometheus --c…"   prometheus      10 minutes ago   Up 10 minutes                         
+monitoring-demo                     python:3.12-slim                           "python -c 'import t…"   demo            10 minutes ago   Up 10 minutes                         

@@ -1,4 +1,5 @@
 {
+  "id": 3920125173960704,
   "panels": [
     {
       "datasource": {
@@ -7,10 +8,6 @@
       },
       "fieldConfig": {
         "defaults": {
-          "custom": {
-            "connectNullValues": false,
-            "spanNulls": false
-          },
           "max": 100,
           "min": 0,
           "unit": "percent"
@@ -20,14 +17,13 @@
       "gridPos": {
         "h": 8,
         "w": 12,
-        "x": 12,
+        "x": 0,
         "y": 0
       },
-      "id": 1,
       "options": {
         "legend": {
-          "displayMode": "table",
-          "placement": "bottom"
+          "displayMode": "list",
+          "showLegend": true
         }
       },
       "targets": [
@@ -50,10 +46,6 @@
       },
       "fieldConfig": {
         "defaults": {
-          "custom": {
-            "connectNullValues": false,
-            "spanNulls": false
-          },
           "max": 100,
           "min": 0,
           "unit": "percent"
@@ -63,14 +55,13 @@
       "gridPos": {
         "h": 8,
         "w": 12,
-        "x": 0,
-        "y": 8
+        "x": 12,
+        "y": 0
       },
-      "id": 2,
       "options": {
         "legend": {
-          "displayMode": "table",
-          "placement": "bottom"
+          "displayMode": "list",
+          "showLegend": true
         }
       },
       "targets": [
@@ -93,11 +84,7 @@
       },
       "fieldConfig": {
         "defaults": {
-          "custom": {
-            "connectNullValues": false,
-            "spanNulls": false
-          },
-          "max": null,
+          "displayName": "${__field.labels.name}",
           "min": 0,
           "unit": "percent"
         },
@@ -106,14 +93,13 @@
       "gridPos": {
         "h": 8,
         "w": 12,
-        "x": 12,
+        "x": 0,
         "y": 8
       },
-      "id": 3,
       "options": {
         "legend": {
-          "displayMode": "table",
-          "placement": "bottom"
+          "displayMode": "list",
+          "showLegend": true
         }
       },
       "targets": [
@@ -123,7 +109,6 @@
             "uid": "prometheus-lab"
           },
           "expr": "100 * sum by (name) (rate(container_cpu_usage_seconds_total{job=\"cadvisor\",name!=\"\"}[1m]))",
-          "legendFormat": "{{name}}",
           "refId": "A"
         }
       ],
@@ -137,27 +122,21 @@
       },
       "fieldConfig": {
         "defaults": {
-          "custom": {
-            "connectNullValues": false,
-            "spanNulls": false
-          },
-          "max": null,
-          "min": 0,
-          "unit": "mbytes"
+          "displayName": "${__field.labels.name}",
+          "unit": "MiB"
         },
         "overrides": []
       },
       "gridPos": {
         "h": 8,
         "w": 12,
-        "x": 0,
-        "y": 16
+        "x": 12,
+        "y": 8
       },
-      "id": 4,
       "options": {
         "legend": {
-          "displayMode": "table",
-          "placement": "bottom"
+          "displayMode": "list",
+          "showLegend": true
         }
       },
       "targets": [
@@ -167,7 +146,6 @@
             "uid": "prometheus-lab"
           },
           "expr": "container_memory_working_set_bytes{job=\"cadvisor\",name!=\"\"} / 1024 / 1024",
-          "legendFormat": "{{name}}",
           "refId": "A"
         }
       ],
@@ -181,10 +159,7 @@
       },
       "fieldConfig": {
         "defaults": {
-          "custom": {
-            "connectNullValues": false,
-            "spanNulls": false
-          },
+          "displayName": "${__field.labels.job}",
           "max": 1,
           "min": 0,
           "unit": "none"
@@ -193,15 +168,14 @@
       },
       "gridPos": {
         "h": 8,
-        "w": 12,
-        "x": 12,
+        "w": 24,
+        "x": 0,
         "y": 16
       },
-      "id": 5,
       "options": {
         "legend": {
-          "displayMode": "table",
-          "placement": "bottom"
+          "displayMode": "list",
+          "showLegend": true
         }
       },
       "targets": [
@@ -211,7 +185,6 @@
             "uid": "prometheus-lab"
           },
           "expr": "up",
-          "legendFormat": "{{job}}",
           "refId": "A"
         }
       ],
@@ -220,8 +193,8 @@
     }
   ],
   "refresh": "15s",
-  "schemaVersion": 39,
   "tags": [
+    "devops",
     "pr14"
   ],
   "time": {
@@ -230,5 +203,6 @@
   },
   "timezone": "browser",
   "title": "DevOps VM — Ляпунов",
-  "uid": "apcbq5"
+  "uid": "a9v6fn",
+  "version": 1
 }

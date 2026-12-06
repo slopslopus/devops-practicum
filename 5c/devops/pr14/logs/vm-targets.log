@@ -1,0 +1,10 @@
+                    "job": "node"
+                "value": [
+                    "job": "cadvisor"
+                "value": [
+                    "job": "prometheus"
+                "value": [
+===
+node_memory_MemAvailable_bytes 3.281854464e+09
+===
+container_memory_working_set_bytes{container_label_com_docker_compose_config_hash="a52b252fda33553194cef5620c39633a00d828cbed8b7ada0f09d1193db754b6",container_l

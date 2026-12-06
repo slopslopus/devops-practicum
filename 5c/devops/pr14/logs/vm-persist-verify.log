@@ -1,0 +1,11 @@
+=== PERSIST AFTER 2026-12-06T17:01:50Z ===
+--- grafana login with old password:
+200
+--- dashboard:
+DevOps VM — Ляпунов a9v6fn 5
+--- history after (demo RAM max 2h):
+[1796576512.432, '73.4609375']
+--- targets:
+cadvisor up
+node up
+prometheus up

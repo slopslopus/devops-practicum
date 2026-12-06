@@ -1,0 +1,4 @@
+OCI runtime exec failed: exec failed: unable to start container process: exec: "ps": executable file not found in $PATH
+===
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT   MEM %     NET I/O   BLOCK I/O         PIDS
+18c7a5dead76   monitoring-demo   0.00%     4.074MiB / 128MiB   3.18%     0B / 0B   10.5MB / 28.7kB   1

@@ -1,0 +1,8 @@
+== up
+{'__name__': 'up', 'instance': '127.0.0.1:9100', 'job': 'node'} 1
+{'__name__': 'up', 'instance': '127.0.0.1:18080', 'job': 'cadvisor'} 1
+{'__name__': 'up', 'instance': '127.0.0.1:9090', 'job': 'prometheus'} 1
+== 100 * (1 - avg(rate(node_cpu_seconds_total{job="node",mode="idle"}[1m])))
+{} 10.46201688138606
+== 100 * (1 - node_memory_MemAvailable_bytes{job="node"} / node_memory_MemTotal_bytes{job="node"})
+{'instance': '127.0.0.1:9100', 'job': 'node'} 19.597518601976272

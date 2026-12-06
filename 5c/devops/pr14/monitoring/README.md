@@ -26,9 +26,9 @@ curl --fail http://127.0.0.1:9090/-/ready
 Доступ с хоста — только через SSH-туннель, порты наружу не открывать:
 
 ```bash
-ssh -i ~/.ssh/devops_vm -N -o ExitOnForwardExit=yes \
+ssh -i ~/.ssh/devops_vm -N -o ExitOnForwardFailure=yes \
   -L 127.0.0.1:9090:127.0.0.1:9090 \
-  -L 127.0.0.1:3000:127.0.0.1:3000 devops@192.168.56.101
+  -L 127.0.0.1:3000:127.0.0.1:3000 devops@192.168.64.3
 ```
 
 Далее: `http://127.0.0.1:9090` (Prometheus), `http://127.0.0.1:3000` (Grafana,

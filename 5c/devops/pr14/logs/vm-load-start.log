@@ -1,0 +1,9 @@
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                8835                8812                0                   16:46               ?                   00:00:00            python -c import time; time.sleep(86400)
+===
+STARTED
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                8835                8812                0                   16:46               ?                   00:00:00            python -c import time; time.sleep(86400)
+root                10803               8812                48                  16:52               ?                   00:00:02            python /tmp/load.py
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT   MEM %     NET I/O   BLOCK I/O         PIDS
+18c7a5dead76   monitoring-demo   46.06%    73.46MiB / 128MiB   57.39%    0B / 0B   12.9MB / 28.7kB   2

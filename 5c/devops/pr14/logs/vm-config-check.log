@@ -1,0 +1,8 @@
+CONFIG_OK
+ Volume devops-monitoring_prometheus-data Creating 
+ Volume devops-monitoring_prometheus-data Created 
+ Container devops-monitoring-prometheus-run-9720c3803806 Creating 
+ Container devops-monitoring-prometheus-run-9720c3803806 Created 
+Checking /etc/prometheus/prometheus.yml
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+

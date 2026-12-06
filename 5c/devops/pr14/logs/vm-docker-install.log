@@ -1,0 +1,4 @@
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Docker version 29.10.1, build c48360f
+Docker Compose version v5.8.1
+root=/var/lib/docker

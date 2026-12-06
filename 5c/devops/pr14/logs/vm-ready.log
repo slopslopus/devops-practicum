@@ -1,0 +1,9 @@
+devops
+aarch64
+24.04
+---
+sudo: docker: command not found
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       321Mi       3.0Gi       1.3Mi       674Mi       3.5Gi
+/dev/vda1        19G  2.0G   17G  11% /
+PORTS_FREE

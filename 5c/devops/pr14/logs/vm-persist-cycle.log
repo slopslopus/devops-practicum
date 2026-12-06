@@ -1,0 +1,23 @@
+=== PERSIST BEFORE 2026-12-06T17:00:47Z ===
+--- dashboard uid:
+DevOps VM — Ляпунов a9v6fn 5
+--- history probe (demo CPU max over load window):
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"container_label_com_docker_compose_config_hash":"a52b252fda33553194cef5620c39633a00d828cbed8b7ada0f09d1193db754b6","container_label_com_docker_compose_container_number":"1","container_label_com_docker_compose_image":"sha256:d850
+=== DOWN ===
+ Container devops-monitoring-prometheus-1 Removed 
+ Container devops-monitoring-grafana-1 Stopped 
+ Container devops-monitoring-grafana-1 Removing 
+ Container devops-monitoring-grafana-1 Removed 
+ Container monitoring-demo Stopped 
+ Container monitoring-demo Removing 
+ Container monitoring-demo Removed 
+=== UP ===
+ Container devops-monitoring-cadvisor-1 Started 
+ Container devops-monitoring-grafana-1 Started 
+ Container devops-monitoring-node-exporter-1 Started 
+NAME                                IMAGE                                      COMMAND                  SERVICE         CREATED          STATUS                             PORTS
+devops-monitoring-cadvisor-1        ghcr.io/google/cadvisor:v0.60.4            "/usr/bin/entrypoint…"   cadvisor        26 seconds ago   Up 26 seconds (health: starting)   
+devops-monitoring-grafana-1         grafana/grafana:13.2.4-ubuntu              "/run.sh"                grafana         26 seconds ago   Up 25 seconds                      
+devops-monitoring-node-exporter-1   quay.io/prometheus/node-exporter:v1.10.2   "/bin/node_exporter …"   node-exporter   27 seconds ago   Up 25 seconds                      
+devops-monitoring-prometheus-1      prom/prometheus:v3.13.5                    "/bin/prometheus --c…"   prometheus      26 seconds ago   Up 26 seconds                      
+monitoring-demo                     python:3.12-slim                           "python -c 'import t…"   demo            26 seconds ago   Up 26 seconds                      

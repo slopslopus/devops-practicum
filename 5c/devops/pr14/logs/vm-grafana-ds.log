@@ -1,0 +1,4 @@
+== datasources:
+Prometheus | prometheus-lab | http://127.0.0.1:9090 | True
+== explore up via Grafana:
+{'calculatedMinStep': 15000} None

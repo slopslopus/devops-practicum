@@ -1,0 +1,8 @@
+ Container devops-monitoring-node-exporter-1 Starting 
+ Container devops-monitoring-node-exporter-1 Started 
+NAME                                IMAGE                                      COMMAND                  SERVICE         CREATED          STATUS                      PORTS
+devops-monitoring-cadvisor-1        ghcr.io/google/cadvisor:v0.60.4            "/usr/bin/entrypoint…"   cadvisor        11 minutes ago   Up 11 minutes (unhealthy)   
+devops-monitoring-grafana-1         grafana/grafana:13.2.4-ubuntu              "/run.sh"                grafana         11 minutes ago   Up 11 minutes               
+devops-monitoring-node-exporter-1   quay.io/prometheus/node-exporter:v1.10.2   "/bin/node_exporter …"   node-exporter   11 minutes ago   Up 2 seconds                
+devops-monitoring-prometheus-1      prom/prometheus:v3.13.5                    "/bin/prometheus --c…"   prometheus      11 minutes ago   Up 11 minutes               
+monitoring-demo                     python:3.12-slim                           "python -c 'import t…"   demo            11 minutes ago   Up 11 minutes               
