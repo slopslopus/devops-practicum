@@ -9,7 +9,7 @@
 - `prometheus.yml` — опрос трёх целей каждые 15 с, хранение 7 сут / 1 ГБ;
 - `datasources.yml` — provisioning источника Prometheus (`uid: prometheus-lab`);
 - `dashboard.json` — экспорт дашборда «DevOps VM — Ляпунов», пять панелей;
-- `local/` в каталоге работы — копии для проверки на macOS (bridge вместо host).
+- `local/` в каталоге работы — ранние копии, в эксперименте не участвуют.
 
 ## Запуск (Linux VM)
 
