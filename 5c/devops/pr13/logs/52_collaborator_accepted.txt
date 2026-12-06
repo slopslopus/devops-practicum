@@ -1,0 +1,6 @@
+=== collaborators (accepted) ===
+daniildddd
+slopslopus
+=== pending invites (empty below = none) ===
+=== PR1 final ===
+{"mergedAt":"2026-12-06T17:50:03Z","state":"MERGED"}
