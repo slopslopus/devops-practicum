@@ -63,6 +63,54 @@ r.toc_static(
         (1, "Примечание о стенде", 23),
     ]
 )
+for key, kw in [
+    ("k3d", dict(type="web", authors=["k3d"], title="Overview",
+                 url="https://k3d.io/stable/", accessed="30.11.2026", year=2026)),
+    ("k3dcreate", dict(type="web", authors=["k3d"], title="Cluster create",
+                 url="https://k3d.io/stable/usage/commands/k3d_cluster_create/",
+                 accessed="30.11.2026", year=2026)),
+    ("k3dimport", dict(type="web", authors=["k3d"], title="Image import",
+                 url="https://k3d.io/stable/usage/commands/k3d_image_import/",
+                 accessed="30.11.2026", year=2026)),
+    ("kubetools", dict(type="web", authors=["Kubernetes"], title="Install Tools",
+                 url="https://kubernetes.io/docs/tasks/tools/",
+                 accessed="30.11.2026", year=2026)),
+    ("deployments", dict(type="web", authors=["Kubernetes"], title="Deployments",
+                 url="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+                 accessed="30.11.2026", year=2026)),
+    ("service", dict(type="web", authors=["Kubernetes"], title="Service",
+                 url="https://kubernetes.io/docs/concepts/services-networking/service/",
+                 accessed="30.11.2026", year=2026)),
+    ("portforward", dict(type="web", authors=["Kubernetes"], title="kubectl port-forward",
+                 url="https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/",
+                 accessed="30.11.2026", year=2026)),
+    ("argostart", dict(type="web", authors=["Argo CD"], title="Getting Started",
+                 url="https://argo-cd.readthedocs.io/en/stable/getting_started/",
+                 accessed="30.11.2026", year=2026)),
+    ("autosync", dict(type="web", authors=["Argo CD"], title="Automated Sync Policy",
+                 url="https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/",
+                 accessed="30.11.2026", year=2026)),
+    ("argorel", dict(type="web", authors=["Argo CD"], title="Release v3.6.1",
+                 url="https://github.com/argoproj/argo-cd/releases/tag/v3.6.1",
+                 accessed="30.11.2026", year=2026)),
+    ("nginximg", dict(type="web", authors=["Nginx"], title="Official Image",
+                 url="https://hub.docker.com/_/nginx", accessed="30.11.2026", year=2026)),
+    ("argoinstall", dict(type="web", authors=["Argo CD"],
+                 title="Installation: tested Kubernetes versions",
+                 url="https://argo-cd.readthedocs.io/en/stable/operator-manual/installation/",
+                 accessed="30.11.2026", year=2026)),
+    ("k3srel", dict(type="web", authors=["K3s"], title="Release notes v1.35.X",
+                 url="https://docs.k3s.io/release-notes/v1.35.X",
+                 accessed="30.11.2026", year=2026)),
+    ("kubeconfig", dict(type="web", authors=["k3d"], title="Handling Kubeconfigs",
+                 url="https://k3d.io/stable/usage/kubeconfig/",
+                 accessed="30.11.2026", year=2026)),
+    ("k3sreq", dict(type="web", authors=["K3s"], title="Requirements",
+                 url="https://docs.k3s.io/installation/requirements",
+                 accessed="30.11.2026", year=2026)),
+]:
+    r.bib.add(key, **kw)
+
 r.h1("Введение", center=True)
 for para in INTRO_TEXT:
     r.text(para)
@@ -74,24 +122,27 @@ r.text(
 
 r.h1("1 Подготовка окружения и кластер")
 r.text(
-    "Кластер создан одной командой k3d с образом rancher/k3s:v1.35.9-k3s1, "
-    "API на 127.0.0.1:6550, Traefik и ServiceLB отключены, контекст "
-    "k3d-devops15 проверяется перед каждой серией команд."
+    f"Кластер создан одной командой k3d {r.bib.cite('k3d', 'k3dcreate')} "
+    "с образом rancher/k3s:v1.35.9-k3s1 "
+    f"{r.bib.cite('k3srel', 'k3sreq')}, API на 127.0.0.1:6550, Traefik "
+    "и ServiceLB отключены, контекст k3d-devops15 проверяется "
+    f"перед каждой серией команд {r.bib.cite('kubeconfig')}."
 )
 t_env = r.table(ENV_ROWS, "Стенд и версии компонентов")
 r.text(f"Состав стенда и результаты проверок собраны {r.ref.in_table(t_env)}.")
 f01 = r.figure(FIG / "pr15-01-env.png", "Версии, узел и системные Pod")
-r.text(f"Версии клиента и сервера, узел Ready и системные Pod видны {r.ref.on_figure(f01)}.")
+r.text(f"Версии клиента и сервера, узел Ready и системные Pod видны {r.ref.on_figure(f01)} {r.bib.cite('kubetools')}.")
 r.text(
-    "Образ nginx:1.31.10-alpine загружен в Docker, штатный k3d image import "
-    "упал с ошибкой ctr о дайджесте, поэтому образ перенесён в containerd k3s "
+    f"Образ nginx:1.31.10-alpine {r.bib.cite('nginximg')} загружен в Docker, "
+    f"штатный k3d image import {r.bib.cite('k3dimport')} упал с ошибкой ctr "
+    "о дайджесте, поэтому образ перенесён в containerd k3s "
     "прямым импортом tar через ctr. Проверка ctr images ls показала образ "
     "на месте, дальнейшие раскатки это подтвердили."
 )
 r.text(
     "Репозиторий создан публичным, fetch идёт по SSH, push по HTTPS, "
     "локальный email репозитория задан в формате noreply GitHub. Порт 8080 "
-    "на машине занял соседний стенд, проброс приложения поднят на 18080, "
+    f"на машине занял соседний стенд, проброс приложения поднят на 18080 {r.bib.cite('portforward')}, "
     "методичка такой перенос разрешает."
 )
 
@@ -105,7 +156,7 @@ lst_dep = r.listing(
     "Манифест Deployment demo-web на коммите 94dd452",
 )
 r.text(
-    f"Шаблон Pod, селектор и число реплик заданы {r.ref.on_listing(lst_dep)}. "
+    f"Шаблон Pod, селектор и число реплик заданы {r.ref.on_listing(lst_dep)} {r.bib.cite('deployments')}. "
     "Единственное отступление от печатного текста методички: перенос после "
     "знака перенаправления в команде printf убран в одну строку, потому что "
     "sh образа nginx:1.31.10-alpine отвечает на разрыв syntax error "
@@ -118,7 +169,7 @@ lst_svc = r.listing(
 )
 r.text(
     f"Метка app: demo-web совпадает в шаблоне, селекторе Deployment "
-    f"и селекторе Service {r.ref.on_listing(lst_svc)}."
+    f"и селекторе Service {r.ref.on_listing(lst_svc)} {r.bib.cite('service')}."
 )
 for para in TASK1_TEXT[1:]:
     r.text(para)
@@ -143,7 +194,8 @@ r.text(
     f"Желаемое состояние хранится в Git, Argo CD забирает его и приводит "
     f"к нему кластер, схема контура дана {r.ref.on_figure(d_scheme)}."
 )
-for para in TASK2_TEXT:
+r.text(f"{TASK2_TEXT[0]} {r.bib.cite('argostart', 'argorel', 'argoinstall')}")
+for para in TASK2_TEXT[1:]:
     r.text(para)
 f04 = r.figure(FIG / "pr15-04-argocd.png", "Компоненты Argo CD и статусы приложения")
 r.text(f"Готовность компонентов, доступность интерфейса и дерево ресурсов видны {r.ref.on_figure(f04)}.")
@@ -151,7 +203,7 @@ lst_app = r.listing(
     (BASE / "devops-gitops" / "argocd" / "application.yml").read_text(encoding="utf-8"),
     "Манифест Application demo-web",
 )
-r.text(f"Источник, ветка, путь и политика синхронизации заданы {r.ref.on_listing(lst_app)}.")
+r.text(f"Источник, ветка, путь и политика синхронизации заданы {r.ref.on_listing(lst_app)} {r.bib.cite('autosync')}.")
 r.text("Application зафиксирован коммитом d1d8e8f и отправлен в main.")
 
 r.h1("4 Задание 3. Автоматическое обновление из Git")
@@ -193,59 +245,6 @@ r.numbered(QUESTIONS_TEXT)
 r.h1("Заключение", center=True)
 r.numbered(CONCLUSION_TEXT)
 
-for key, kw in [
-    ("k3d", dict(type="web", authors=["k3d"], title="k3d. Overview",
-                 url="https://k3d.io/stable/", accessed="30.11.2026", year=2026)),
-    ("k3dcreate", dict(type="web", authors=["k3d"], title="k3d. Cluster create",
-                 url="https://k3d.io/stable/usage/commands/k3d_cluster_create/",
-                 accessed="30.11.2026", year=2026)),
-    ("k3dimport", dict(type="web", authors=["k3d"], title="k3d. Image import",
-                 url="https://k3d.io/stable/usage/commands/k3d_image_import/",
-                 accessed="30.11.2026", year=2026)),
-    ("kubetools", dict(type="web", authors=["Kubernetes"], title="Kubernetes. Install Tools",
-                 url="https://kubernetes.io/docs/tasks/tools/",
-                 accessed="30.11.2026", year=2026)),
-    ("deployments", dict(type="web", authors=["Kubernetes"], title="Kubernetes. Deployments",
-                 url="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
-                 accessed="30.11.2026", year=2026)),
-    ("service", dict(type="web", authors=["Kubernetes"], title="Kubernetes. Service",
-                 url="https://kubernetes.io/docs/concepts/services-networking/service/",
-                 accessed="30.11.2026", year=2026)),
-    ("portforward", dict(type="web", authors=["Kubernetes"], title="Kubernetes. kubectl port-forward",
-                 url="https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/",
-                 accessed="30.11.2026", year=2026)),
-    ("argostart", dict(type="web", authors=["Argo CD"], title="Argo CD. Getting Started",
-                 url="https://argo-cd.readthedocs.io/en/stable/getting_started/",
-                 accessed="30.11.2026", year=2026)),
-    ("autosync", dict(type="web", authors=["Argo CD"], title="Argo CD. Automated Sync Policy",
-                 url="https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/",
-                 accessed="30.11.2026", year=2026)),
-    ("argorel", dict(type="web", authors=["Argo CD"], title="Argo CD. Release v3.6.1",
-                 url="https://github.com/argoproj/argo-cd/releases/tag/v3.6.1",
-                 accessed="30.11.2026", year=2026)),
-    ("nginximg", dict(type="web", authors=["Nginx"], title="Nginx. Official Image",
-                 url="https://hub.docker.com/_/nginx", accessed="30.11.2026", year=2026)),
-    ("argoinstall", dict(type="web", authors=["Argo CD"],
-                 title="Argo CD. Installation: tested Kubernetes versions",
-                 url="https://argo-cd.readthedocs.io/en/stable/operator-manual/installation/",
-                 accessed="30.11.2026", year=2026)),
-    ("k3srel", dict(type="web", authors=["K3s"], title="K3s. Release notes v1.35.X",
-                 url="https://docs.k3s.io/release-notes/v1.35.X",
-                 accessed="30.11.2026", year=2026)),
-    ("kubeconfig", dict(type="web", authors=["k3d"], title="k3d. Handling Kubeconfigs",
-                 url="https://k3d.io/stable/usage/kubeconfig/",
-                 accessed="30.11.2026", year=2026)),
-    ("k3sreq", dict(type="web", authors=["K3s"], title="K3s. Requirements",
-                 url="https://docs.k3s.io/installation/requirements",
-                 accessed="30.11.2026", year=2026)),
-]:
-    r.bib.add(key, **kw)
-
-r.text(f"Установка k3d описана в источнике {r.bib.cite('k3d')}, создание кластера {r.bib.cite('k3dcreate')}.")
-r.text(f"Работа kubectl и манифесты опираются на {r.bib.cite('kubetools')}, {r.bib.cite('deployments')}, {r.bib.cite('service')}.")
-r.text(f"Проброс портов выполнен по {r.bib.cite('portforward')}, образ взят из {r.bib.cite('nginximg')}.")
-r.text(f"Установка и синхронизация Argo CD следуют {r.bib.cite('argostart')}, {r.bib.cite('autosync')}, релиз {r.bib.cite('argorel')}.")
-r.text(f"Требования и версии сверены с {r.bib.cite('argoinstall')}, {r.bib.cite('k3srel')}, {r.bib.cite('k3sreq')}, {r.bib.cite('kubeconfig')}, {r.bib.cite('k3dimport')}.")
 r.bib.references()
 
 r.h1("Соответствие условиям перед сдачей", center=True)

@@ -1,0 +1,30 @@
+Подготовка VM devops-vm, повторный снимок read-only командами, 2026-12-06.
+Команды выполнялись по SSH без изменений на стенде.
+Стек мониторинга на момент снимка остановлен командой down, слушателей 3000, 9090, 9100 и 18080 нет, это ожидаемо.
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       432Mi       734Mi       1.3Mi       2.9Gi       3.4Gi
+Swap:             0B          0B          0B
+
+$ df -h /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda1        19G  5.3G   14G  29% /
+
+$ sudo docker images
+IMAGE                                      ID             DISK USAGE   CONTENT SIZE   EXTRA
+ghcr.io/google/cadvisor:v0.60.4            1f5616675a8d       92.1MB         27.7MB
+grafana/grafana:13.2.4-ubuntu              d838696907b4       1.95GB          471MB
+prom/prometheus:v3.13.5                    aafa9d694e6a        339MB         98.3MB
+python:3.12-slim                           5b5fe805d367        205MB         45.7MB
+quay.io/prometheus/node-exporter:v1.10.2   337ff1d356b6       39.5MB         12.1MB
+
+$ ss -tlnp
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*
+LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*
+LISTEN 0      4096            [::]:22           [::]:*
+
+$ nproc
+2
