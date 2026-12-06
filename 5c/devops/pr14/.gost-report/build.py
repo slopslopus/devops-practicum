@@ -382,7 +382,7 @@ r.text("В каталог monitoring положены пять файлов: com
        "JSON хранит запросы и настройки, но не исторические значения. "
        "Команды задания на стенде выполняются через sudo. Ветка feature/monitoring "
        "с файлами monitoring слита в main через PR "
-       "https://github.com/slopslopus/devops-practicum/pull/1 (репозиторий приватный). "
+       "https://github.com/slopslopus/devops-practicum/pull/1. "
        "Файл dashboard.json после этого обновлён экспортом с VM-стенда (uid a9v6fn).")
 t6 = r.table([["Условие", "Подтверждение"],
               ["Пять контейнеров работают", "Вывод compose ps"],
