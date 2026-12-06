@@ -169,7 +169,7 @@ l2 = r.listing("global:\n  scrape_interval: 15s\n  scrape_timeout: 5s\n\nstorage
                "  - job_name: cadvisor\n    static_configs:\n"
                '      - targets: ["127.0.0.1:18080"]',
                "Цели опроса и хранение рядов")
-r.text(f"Прометеус опрашивает себя и два экспортера каждые 15 с {r.ref.on_listing(l2)}. "
+r.text(f"Prometheus опрашивает себя и два экспортера каждые 15 с {r.ref.on_listing(l2)}. "
        f"Имена заданий node и cadvisor затем используются в запросах {r.bib.cite('prom-conf')}. "
        "Ряды хранятся семь суток при лимите блоков 1 ГБ: это ограничение объема блоков, "
        "а не жесткая квота всего диска.")

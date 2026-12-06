@@ -341,7 +341,7 @@ def _fix_caption_styles(doc):
                 run.font.bold = False
                 run.font.italic = True
         elif t.startswith("Таблица ") and " — " in t:
-            p.alignment = _WDA.JUSTIFY
+            p.alignment = _WDA.LEFT
 
 
 _fix_second_section_titlepg(r.doc)
